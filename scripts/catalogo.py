@@ -1,6 +1,11 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pypdfium2>=4.30", "pillow>=10"]
+#
+# # El cooldown de 7 días vive aquí y no solo en ~/.config/uv: si no, CI (sin esa config)
+# # ve otro lockfile y `uv run --locked` falla.
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """El catálogo de charlas sale de un solo archivo, charlas.toml.
 
