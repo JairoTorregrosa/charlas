@@ -1,12 +1,13 @@
-# Un PR semanal por kit con todas sus dependencias juntas.
-# Las versiones nuevas esperan 7 días; las alertas de seguridad llegan aparte y sin espera.
+# Las charlas ya se dieron: Dependabot solo abre PRs de seguridad, uno por ecosistema
+# con todos los kits juntos. open-pull-requests-limit: 0 apaga las actualizaciones de
+# versión pero no las de seguridad, que tienen su propio límite fijo.
 version: 2
 updates:
   - package-ecosystem: npm
     directories: ["/2026-javeriana-agent-sdk/typescript", "/2026-bogota-agent-sdk/typescript"]
     schedule: { interval: weekly }
-    cooldown: { default-days: 7 }
-    groups: { deps: { patterns: ["*"] } }
+    open-pull-requests-limit: 0
+    groups: { seguridad: { applies-to: security-updates, patterns: ["*"] } }
   - package-ecosystem: uv
     directories:
       - "/2026-javeriana-agent-sdk/python"
@@ -14,6 +15,14 @@ updates:
       - "/2026-bogota-agent-sdk/managed-agents"
       - "/2026-platzi-agent-sdk"
       - "/2026-agents-bogota/notebooks"
+      - "/2026-lasalle-managed-agents/taller"
     schedule: { interval: weekly }
-    cooldown: { default-days: 7 }
-    groups: { deps: { patterns: ["*"] } }
+    open-pull-requests-limit: 0
+    groups: { seguridad: { applies-to: security-updates, patterns: ["*"] } }
+  # repo-practica es vulnerable a propósito: el taller de La Salle le pide al agente
+  # que suba jinja2 y requests. Si Dependabot lo parcha, el ejercicio se rompe.
+  - package-ecosystem: pip
+    directory: "/2026-lasalle-managed-agents/taller/repo-practica"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 0
+    ignore: [{ dependency-name: "*" }]
